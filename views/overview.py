@@ -15,7 +15,7 @@ CHART = {"displayModeBar": False}
 
 data = st.session_state["data"]
 start, end = st.session_state["period"]
-page_header("Executive Sales Overview", st.session_state["subtitle"], data)
+page_header("Sales Overview", st.session_state["subtitle"], data)
 
 # Same country and product filters, all dates: needed for last year's figures
 full = load_sales()
