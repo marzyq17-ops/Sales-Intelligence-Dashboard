@@ -25,7 +25,7 @@ def keep_filters():
 @st.cache_data
 def filter_options(_df):
     countries = sorted(_df["country"].unique())
-    names = (_df[["stock_code", "description"]].drop_duplicates()
+    names = (_df[["stock_code", "description"]].drop_duplicates().astype(str)
              .sort_values("description"))
     products = dict(zip(names["stock_code"],
                         names["description"] + " (" + names["stock_code"] + ")"))
@@ -64,7 +64,7 @@ def filter_data(df, start, end, country, product):
         mask &= df["country"] == country
     if product != "All products":
         mask &= df["stock_code"] == product
-    return df[mask]
+    return df if mask.all() else df[mask]   # avoid a needless copy
 
 
 def render_sidebar(df, pages, current):
