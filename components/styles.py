@@ -50,6 +50,7 @@ section[data-testid="stSidebar"] {min-width: 250px;}
 .ico svg {width:19px; height:19px;}
 .insight {display:flex; align-items:center; gap:12px; padding:14px 0;
     border-bottom:1px solid #E2E8F0; color:#0F172A;}
+    [data-testid="stCaptionContainer"] {display:none !important;}
 </style>
 """
 
