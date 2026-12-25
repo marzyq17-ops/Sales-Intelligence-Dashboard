@@ -14,6 +14,9 @@ def _style(fig, height):
 
 
 def monthly_revenue(monthly):
+       # Leave out December 2011: the data stops on 9 December
+    if len(monthly) > 1 and str(monthly.index[-1]) == "2011-12":
+        monthly = monthly.iloc[:-1]
     x = monthly.index.to_timestamp()
     y = monthly["net"].astype(float)
     partial = monthly["partial"].astype(bool)
