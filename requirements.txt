@@ -1,0 +1,6 @@
+pandas
+numpy
+openpyxl
+statsmodels
+streamlit==1.69.0
+plotly
