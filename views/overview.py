@@ -40,8 +40,41 @@ else:
             f'<span class="muted">{comparison[2]}</span>')
 
 kpi_row([
-        dict(icon="refresh", colour="coral", label="Return Rate",
+    dict(icon="wallet", colour="blue", label="Net Revenue",
+         value=money(k["net"]), note=note, trend=complete["net"],
+         help="Gross sales minus returns (cancelled invoices)."),
+    dict(icon="cart", colour="teal", label="Total Orders",
+         value=f"{k['orders']:,}", trend=complete["orders"],
+         help="Distinct sales invoices, cancellations excluded."),
+    dict(icon="users", colour="purple", label="Total Customers",
+         value=f"{k['customers']:,}", trend=complete["customers"],
+         help="Distinct purchasing customers with a Customer ID."),
+    dict(icon="tag", colour="blue", label="Avg. Order Value",
+         value="N/A" if k["aov"] is None else f"£{k['aov']:,.0f}",
+         trend=complete["aov"], help="Gross sales divided by sales orders."),
+    dict(icon="return", colour="coral", label="Total Return Value",
+         value=money(k["returns"]), trend=complete["returns"],
+         help="Value of cancelled invoice lines."),
+    dict(icon="refresh", colour="coral", label="Return Rate",
          value="N/A" if k["return_rate"] is None else f"{k['return_rate']:.1f}%",
          trend=complete["return_rate"],
          help="Returned units divided by units sold."),
 ])
+
+with st.container(border=True, key="card_trend", height=300):
+    st.markdown('<p class="card-title">Monthly Net Revenue</p>',
+                unsafe_allow_html=True)
+    st.plotly_chart(monthly_revenue(monthly), config=CHART)
+
+left, right = st.columns(2)
+with left.container(border=True, key="card_products", height=270):
+    st.markdown('<p class="card-title">Top 5 Products by Revenue</p>',
+                unsafe_allow_html=True)
+    if products.empty:
+        st.info("No product has positive net revenue for this selection.")
+    else:
+        st.plotly_chart(top_products_chart(products), config=CHART)
+with right.container(border=True, key="card_waterfall", height=270):
+    st.markdown('<p class="card-title">Revenue Breakdown</p>',
+                unsafe_allow_html=True)
+    st.plotly_chart(revenue_waterfall(k), config=CHART)
