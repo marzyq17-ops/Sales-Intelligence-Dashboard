@@ -14,7 +14,6 @@ from modules.insights import money
 
 CHART = {"displayModeBar": False}
 ICONS["calendar"] = '<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/>'
-ICONS["layers"] = '<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>'
 ICONS["arrow"] = '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>'
 ICONS["target"] = ('<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z'
                    'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/>')
@@ -54,15 +53,14 @@ page_header("Sales Forecast & Recommendations", f"Forecast period • {period}",
 result = evaluate(series)
 last = series.iloc[-1]
 growth = (future.iloc[0] - last) / last * 100
+test_period = (f"{result['actual'].index[0]:%b %Y} – "
+               f"{result['actual'].index[-1]:%b %Y}")
 css, arrow = ("up", "▲") if growth >= 0 else ("down", "▼")
 
 kpi_row([
     dict(icon="calendar", colour="purple",
          label=f"{future.index[0]:%B} Forecast", value=money(future.iloc[0]),
          trend=series.iloc[-12:], help="Forecast net revenue for next month."),
-    dict(icon="layers", colour="purple", label="3-Month Forecast",
-         value=money(future.sum()), trend=series.iloc[-12:],
-         help="Total of the three forecast months."),
     dict(icon="arrow", colour="purple", label="Expected Growth",
          value=f"{growth:+.1f}%",
          note=(f'<span class="{css}">{arrow}</span> <span class="muted">'
@@ -70,7 +68,7 @@ kpi_row([
          help="Next month forecast compared with the last complete month."),
     dict(icon="target", colour="purple", label="Forecast MAE",
          value=money(result["mae"]),
-         note='<span class="muted">Sep–Nov 2011 test</span>', trend=[],
+         note=f'<span class="muted">{test_period} test</span>', trend=[],
          help="Average absolute error on months the model did not see."),
 ])
 
@@ -83,7 +81,7 @@ box.plotly_chart(test_chart(result["actual"], result["predicted"]), config=CHART
 
 box = card(two, "reliability", "Forecast Reliability", 310)
 rows = [("Method", "Seasonal naive"),
-        ("Test error, Sep–Nov 2011 (MAE)", money(result["mae"])),
+        (f"Test error, {test_period} (MAE)", money(result["mae"])),
         ("Test error (MAPE)", f"{result['mape']:.2f}%"),
         ("RMSE", money(result["rmse"]))]
 if result["backtest"] is not None:
