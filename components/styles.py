@@ -7,7 +7,7 @@ CSS = """
 .stApp p, .stApp h1, .kpi, .insight {font-family:'Inter', "Source Sans Pro", sans-serif;}
 .block-container {padding: 1.5rem 2rem; max-width: 100%;}
 header[data-testid="stHeader"] {background: transparent;}
-section[data-testid="stSidebar"] {min-width: 250px;}
+section[data-testid="stSidebar"][data-collapsed="false"] {min-width: 250px;}
 
 .brand {display:flex; align-items:center; gap:12px; font-size:1.35rem;
         font-weight:700; line-height:1.2; margin-bottom:1.2rem;}

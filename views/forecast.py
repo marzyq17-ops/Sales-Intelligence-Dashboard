@@ -40,14 +40,14 @@ export = pd.DataFrame({"month": future.index.strftime("%Y-%m"),
                        "country": st.session_state["country"],
                        "product": st.session_state["product"]})
 if not enough:
-    st.markdown('<p class="page-title">Sales Forecast & Recommendations</p>',
+    st.markdown('<p class="page-title">Sales Forecast </p>',
                 unsafe_allow_html=True)
     st.warning("Not enough history to forecast this selection. It needs sales in "
                f"at least {MIN_ACTIVE_MONTHS} of 24 months, including the last "
                "three. Choose a wider country or product filter.")
     st.stop()
 
-page_header("Sales Forecast & Recommendations", f"Forecast period • {period}",
+page_header("Sales Forecast", f"Forecast period • {period}",
             export)
 
 result = evaluate(series)
