@@ -1,4 +1,4 @@
-"""Sales Forecast & Recommendations: what should we do next?"""
+
 import pandas as pd
 import streamlit as st
 

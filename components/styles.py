@@ -32,14 +32,14 @@ section[data-testid="stSidebar"] {min-width: 250px;}
 .card-title {font-size:1.15rem !important; font-weight:700; margin:0;}
 
 .kpi-grid {display:grid; gap:12px; margin-bottom:0.5rem;
-    grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));}
+    grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));}
 .kpi {background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px;
-    padding:12px 14px; box-shadow:0 2px 8px rgba(15,23,42,0.05);
+    padding:12px 10px; box-shadow:0 2px 8px rgba(15,23,42,0.05);
     transition:box-shadow 0.2s;}
 .kpi:hover {box-shadow:0 6px 16px rgba(15,23,42,0.10);}
 .kpi-head {display:flex; align-items:center; gap:8px; font-weight:600;
     font-size:0.85rem; color:#0F172A;}
-.kpi-value {font-size:1.7rem; font-weight:800; color:#0F172A;}
+.kpi-value {font-size:1.45rem; font-weight:800; color:#0F172A;}
 .kpi-note {font-size:0.75rem;}
 .spark {width:100%; height:32px; display:block;}
 .up {color:#10B981; font-weight:700;}
