@@ -11,8 +11,9 @@ from statsmodels.tsa.holtwinters import ExponentialSmoothing
 ROOT = Path(__file__).resolve().parents[1]
 DB_FILE = ROOT / "data" / "retail.db"
 LAST_FULL_MONTH = "2011-11"   # December 2011 only has 9 days
-TEST_MONTHS = 3
-HORIZON = 3
+TEST_MONTHS = 3       # months held out to compare the models
+HORIZON = 3           # backtest window
+FORECAST_MONTHS = 12  # months to forecast
 
 
 def load_series(conn):
@@ -108,14 +109,15 @@ def main():
         results["backtest_MAPE"] = results["model"].map(backtests).round(2)
 
         best = results.iloc[0]["model"]
-        future = MODELS[best](series, HORIZON)
-        months = pd.date_range(series.index[-1], periods=HORIZON + 1,
+        future = MODELS[best](series, FORECAST_MONTHS)
+        months = pd.date_range(series.index[-1], periods=FORECAST_MONTHS + 1,
                                freq="MS")[1:]
         forecast = pd.DataFrame({"year_month": months.strftime("%Y-%m"),
                                  "forecast": future.round(2),
                                  "model": best})
         print(f"\nBest model: {best}")
         print(forecast.to_string(index=False))
+        print(f"Total {FORECAST_MONTHS} months: GBP {future.sum():,.2f}")
 
         results.to_sql("model_results", conn, if_exists="replace", index=False)
         forecast.to_sql("forecast", conn, if_exists="replace", index=False)

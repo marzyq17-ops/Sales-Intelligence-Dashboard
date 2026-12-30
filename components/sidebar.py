@@ -25,11 +25,8 @@ def keep_filters():
 @st.cache_data
 def filter_options(_df):
     countries = sorted(_df["country"].unique())
-    names = (_df[["stock_code", "description"]].drop_duplicates().astype(str)
-             .sort_values("description"))
-    products = dict(zip(names["stock_code"],
-                        names["description"] + " (" + names["stock_code"] + ")"))
-    return countries, products
+    categories = sorted(_df["category"].astype(str).unique())
+    return countries, categories
 
 
 def choose_period(df):
@@ -63,13 +60,13 @@ def filter_data(df, start, end, country, product):
     if country != "All countries":
         mask &= df["country"] == country
     if product != "All products":
-        mask &= df["stock_code"] == product
+        mask &= df["category"] == product
     return df if mask.all() else df[mask]   # avoid a needless copy
 
 
 def render_sidebar(df, pages, current):
     keep_filters()
-    countries, products = filter_options(df)
+    countries, categories = filter_options(df)
     with st.sidebar:
         st.markdown('<div class="brand"><span class="bars"><i></i><i></i><i></i>'
                     '</span><span>Sales<br>Intelligence</span></div>',
@@ -85,8 +82,9 @@ def render_sidebar(df, pages, current):
         country = st.selectbox("Country", ["All countries"] + countries,
                                key="country")
         product = st.selectbox(
-            "Product", ["All products"] + list(products), key="product",
-            format_func=lambda code: products.get(code, code))
+            "Category", ["All products"] + categories, key="product",
+            format_func=lambda c: "All categories"
+            if c == "All products" else c)
         st.button("Reset filters", icon=":material/refresh:",
                   on_click=reset_filters, type="tertiary")
 

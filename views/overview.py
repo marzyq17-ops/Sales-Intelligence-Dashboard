@@ -68,10 +68,10 @@ with st.container(border=True, key="card_trend", height=300):
 
 left, right = st.columns(2)
 with left.container(border=True, key="card_products", height=270):
-    st.markdown('<p class="card-title">Top 5 Products by Revenue</p>',
+    st.markdown('<p class="card-title">Top 5 Categories by Revenue</p>',
                 unsafe_allow_html=True)
     if products.empty:
-        st.info("No product has positive net revenue for this selection.")
+        st.info("No category has positive net revenue for this selection.")
     else:
         st.plotly_chart(top_products_chart(products), config=CHART)
 with right.container(border=True, key="card_waterfall", height=270):

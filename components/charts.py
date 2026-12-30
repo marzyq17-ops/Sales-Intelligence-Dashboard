@@ -53,7 +53,7 @@ def top_products_chart(products):
         x=data["revenue"], y=labels, orientation="h", marker_color=TEAL,
         text=[money(v) for v in data["revenue"]], textposition="outside",
         cliponaxis=False, customdata=data["stock_code"],
-        hovertemplate="%{y} (%{customdata})<br>£%{x:,.0f}<extra></extra>"))
+        hovertemplate="%{y}<br>£%{x:,.0f}<extra></extra>"))
     fig.update_xaxes(visible=False, range=[0, data["revenue"].max() * 1.18])
     fig.update_layout(bargap=0.45)
     return _style(fig, 200)

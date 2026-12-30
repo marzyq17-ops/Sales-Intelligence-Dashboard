@@ -7,6 +7,8 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+from modules.categories import category_of
+
 DB_FILE = Path(__file__).resolve().parents[1] / "data" / "retail.db"
 ZIP_FILE = DB_FILE.with_name("retail.db.gz")
 
@@ -37,6 +39,9 @@ def load_sales():
         # Repeated text takes far less memory when stored as categories
         for column in ["invoice", "country", "stock_code", "description"]:
             df[column] = df[column].astype("category")
+        lookup = {n: category_of(n) for n in df["description"].cat.categories}
+        df["category"] = (df["description"].astype(str).map(lookup)
+                          .astype("category"))
     finally:
         conn.close()
     return df

@@ -64,6 +64,8 @@ def revenue_growth(history, comparison):
 
 
 def top_products(df, n=5):
-    """Products ranked by net revenue (returns already deducted)."""
-    return (df.groupby(["stock_code", "description"], as_index=False)["revenue"]
-            .sum().query("revenue > 0").nlargest(n, "revenue"))
+    """Categories ranked by net revenue (returns already deducted)."""
+    table = (df.groupby("category", as_index=False, observed=True)["revenue"]
+             .sum().query("revenue > 0").nlargest(n, "revenue"))
+    name = table["category"].astype(str)
+    return table.assign(description=name, stock_code=name)

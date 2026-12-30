@@ -50,7 +50,7 @@ def rfm_mix(df):
 
 
 def product_revenue(df):
-    revenue = df.groupby("description")["revenue"].sum()
+    revenue = df.groupby("category", observed=True)["revenue"].sum()
     return revenue[revenue > 0].sort_values(ascending=False)
 
 
@@ -75,3 +75,18 @@ def most_returned(df, n=5):
     table = returned.nlargest(n).to_frame("units")
     table["rate"] = table["units"] / sales.reindex(table.index) * 100
     return table
+def without_reissued(df):
+    """Drop cancellations that were billed again within 24 hours, with the rebill."""
+    keys = ["customer_id", "stock_code", "quantity"]
+    known = df.dropna(subset=["customer_id"])
+    cancels = known[known["is_cancellation"] == 1]
+    cancels = cancels.assign(quantity=-cancels["quantity"])
+    sales = known[known["is_cancellation"] == 0]
+    pairs = cancels[keys + ["invoice_date"]].reset_index().merge(
+        sales[keys + ["invoice_date"]].reset_index(), on=keys,
+        suffixes=("_cancel", "_sale"))
+    gap = pairs["invoice_date_sale"] - pairs["invoice_date_cancel"]
+    pairs = pairs[(gap >= pd.Timedelta(0)) & (gap <= pd.Timedelta(days=1))]
+    # Each cancellation and each rebill can be matched once only
+    pairs = pairs.drop_duplicates("index_cancel").drop_duplicates("index_sale")
+    return df.drop(index=[*pairs["index_cancel"], *pairs["index_sale"]])

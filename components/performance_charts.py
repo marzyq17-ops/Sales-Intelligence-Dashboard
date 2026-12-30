@@ -20,7 +20,7 @@ def pareto(revenue, n):
     """Top n products as bars, cumulative share of ALL product revenue as a line."""
     top = revenue.head(n)
     share = top.cumsum() / revenue.sum() * 100
-    names = _short(top.index, 16)
+    names = _short(top.index, 26)
     full = [name.title() for name in top.index]
     fig = go.Figure(go.Bar(
         x=names, y=top, name="Product Revenue", marker_color=TEAL,
@@ -32,7 +32,7 @@ def pareto(revenue, n):
                                 line=dict(color=PURPLE, width=2)),
                     text=[f"{v:.1f}%" for v in share], textposition="top center",
                     hovertemplate="%{y:.1f}% of revenue<extra></extra>")
-    limit = (int(share.max() * 1.25) // 5 + 1) * 5   # tidy right-axis steps
+    limit = 125   # leaves room for the 100% label
     fig.update_layout(
         yaxis=dict(tickprefix="£", tickformat="~s", gridcolor="#E2E8F0"),
         yaxis2=dict(overlaying="y", side="right", ticksuffix="%",

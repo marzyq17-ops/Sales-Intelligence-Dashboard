@@ -31,6 +31,7 @@ def sample():
         "invoice", "invoice_date", "customer_id", "country", "stock_code",
         "quantity", "revenue", "is_cancellation"])
     df["invoice_date"] = pd.to_datetime(df["invoice_date"], format="ISO8601")
+    df["category"] = df["stock_code"]
     return df
 
 
